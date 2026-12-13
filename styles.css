@@ -1,8 +1,8 @@
 canvas {
-  background-color: black;
-  border: 5px solid white;
+  background-color: black; /* crna pozadina igre */
+  border: 5px solid white; /* bijeli rub 5px */
 }
 
 body {
-    background-color: beige;
+    background-color: beige; /* pozadina stranice */
 }
