@@ -55,14 +55,13 @@ function drawStartScreen (){ // crta poečetni ekran
 //kreiranje brickova 
 function createBricks (BRICK_COLORS, BRICK_H, BRICK_W, BRICK_GAP_X, BRICK_GAP_Y,H,W){ 
     var startY = 70; //y prvog reda
-    var startX = (canvas.width - BRICK_W*10 - BRICK_GAP_X*9) / 2
+    var startX = (canvas.width - BRICK_W*BRICK_COLS - BRICK_GAP_X*(BRICK_COLS-1)) / 2
     bricks = [];
-    var cigla = { x: 15, y: 70, w: 30, h: 20, color: "rgb(255,0,0)", alive: true };
-    for (var i = 0;i<5;i++){ //redovi
-        var startX = (canvas.width - BRICK_W*10 - BRICK_GAP_X*9) / 2 //svaki red krece od pocetka, centrirano
+    for (var i = 0;i<BRICK_ROWS;i++){ //redovi
+        var startX = (canvas.width - BRICK_W*BRICK_COLS - BRICK_GAP_X*(BRICK_COLS-1)) / 2 //svaki red krece od pocetka, centrirano
 
-        for (var j=0; j<10; j++){ //stupci
-            cigla = {x:startX, y:startY,w:BRICK_W, h:BRICK_H ,color: BRICK_COLORS[i], alive:true} //alive znaci da nije razbijena
+        for (var j=0; j<BRICK_COLS; j++){ //stupci
+            var cigla = {x:startX, y:startY,w:BRICK_W, h:BRICK_H ,color: BRICK_COLORS[i], alive:true} //alive znaci da nije razbijena
             bricks.push(cigla)
             startX = startX +BRICK_GAP_X + BRICK_W; //sljedeci stupac
             
@@ -172,7 +171,7 @@ function mainLoop(){
         drawMessage("GAME OVER");
     }
     if (state === "win"){
-        drawMessage("YOU WIN! ")
+        drawMessage("YOU WIN!")
 
     }
     //dok igra traje
